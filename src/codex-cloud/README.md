@@ -67,9 +67,9 @@ bash src/codex-cloud/setup.sh
 ### B. `curl` でスクリプト取得してそのまま実行する場合
 
 ```bash
-# 例: https://github.com/y-writings/container の main ブランチから setup.sh を直接取得して実行
-curl -fsSL "https://raw.githubusercontent.com/y-writings/container/main/src/codex-cloud/setup.sh" \
-  | bash -s -- --repo "https://github.com/y-writings/container" --ref "main"
+# 例: https://github.com/yororaji/container の main ブランチから setup.sh を直接取得して実行
+curl -fsSL "https://raw.githubusercontent.com/yororaji/container/main/src/codex-cloud/setup.sh" \
+  | bash -s -- --repo "https://github.com/yororaji/container" --ref "main"
 ```
 
 > 注意:
