@@ -107,13 +107,22 @@ install_apt_packages() {
   )
 
   local missing_packages=()
-  local pkg
+  local pkg package_state status
   for pkg in "${required_packages[@]}"; do
-    if dpkg -s "${pkg}" >/dev/null 2>&1; then
-      log_info "apt パッケージ '${pkg}' は既に導入済みです (skip)"
+    if package_state="$(dpkg-query -W -f='${db:Status-Status}' "$pkg")"; then
+      if [[ "$package_state" == installed ]]; then
+        log_info "apt パッケージ '${pkg}' は既に導入済みです (skip)"
+        continue
+      fi
     else
-      missing_packages+=("${pkg}")
+      status=$?
+      # For a single fixed package, dpkg-query's exit 1 means it was not found.
+      if [[ "$status" -ne 1 ]]; then
+        log_error "apt パッケージ '$pkg' の状態を確認できません。上の診断に従い dpkg の状態を修復して再実行してください"
+        return "$status"
+      fi
     fi
+    missing_packages+=("$pkg")
   done
 
   if [[ "${#missing_packages[@]}" -eq 0 ]]; then
